@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>김택규 | 프로필.</title>
+    <title>김택규 | 프로필</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -61,16 +61,6 @@
     <style>
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
         
-        .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .dark .glass {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -141,8 +131,8 @@
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-200/50 dark:border-slate-700/50 transition-colors duration-300">
+    <!-- Navigation Bar (Tailwind Backdrop Blur 적용) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg border-b border-slate-200/50 dark:border-slate-700/50 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
@@ -365,7 +355,7 @@
                                     <span class="p-2.5 bg-rose-50 dark:bg-rose-950/40 text-rose-500 rounded-xl animate-bounce">
                                         <i class="fas fa-gamepad text-2xl"></i>
                                     </span>
-                                    <span class="px-2.5 py-1 bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300 rounded text-xs font-semibold">Console & PC</span>
+                                    <span class="px-2.5 py-1 bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-pink-300 rounded text-xs font-semibold">Console & PC</span>
                                 </div>
                                 <h3 class="text-2xl font-bold text-slate-800 dark:text-white">인터랙티브 게이밍</h3>
                                 <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
@@ -541,7 +531,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-md">
                         <button onclick="startQuiz('profile')" class="p-6 bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/25 dark:hover:bg-violet-950/40 border border-violet-200 dark:border-violet-800 rounded-2xl text-left transition transform hover:-translate-y-1">
                             <h4 class="font-extrabold text-violet-600 dark:text-violet-400 text-lg mb-1">인물 탐색 모드</h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">김택규의 프로필과 MBTI 거주지 중심 퀴즈</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">김택규의 프로필 and MBTI 거주지 중심 퀴즈</p>
                         </button>
                         <button onclick="startQuiz('capybara')" class="p-6 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/25 dark:hover:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl text-left transition transform hover:-translate-y-1">
                             <h4 class="font-extrabold text-amber-600 dark:text-amber-400 text-lg mb-1">카피바라 모드</h4>
@@ -719,8 +709,8 @@
 
     </main>
 
-    <!-- Floating Audio Mini Player Widget & Volume Sound Control bar -->
-    <div class="fixed bottom-5 left-5 z-[100] glass border border-slate-200/50 dark:border-slate-800/80 p-3 rounded-2xl flex items-center gap-3 shadow-xl transition-all duration-300 transform translate-y-0" id="floating-audioplayer">
+    <!-- Floating Audio Mini Player Widget (Tailwind Backdrop Blur 적용) -->
+    <div class="fixed bottom-5 left-5 z-[100] bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg border border-slate-200/50 dark:border-slate-850/80 p-3 rounded-2xl flex items-center gap-3 shadow-xl transition-all duration-300 transform translate-y-0" id="floating-audioplayer">
         <button id="float-play-btn" onclick="toggleLPPlay()" class="w-10 h-10 rounded-full bg-violet-600 text-white flex items-center justify-center hover:bg-violet-700 transition shadow-md">
             <i id="float-play-icon" class="fas fa-play"></i>
         </button>
@@ -1158,6 +1148,7 @@
             playSynthesizedSound(523.25, 'sine', 0.08);
         }
 
+        // Play BGM Synth
         function playMusic(key) {
             startSyntheticBgm(key);
             updatePlaybackControls(key);
@@ -1374,7 +1365,7 @@
             quiz: `[OX 퀴즈 힌트 가이드]<br>1. 카피바라는 햄스터나 토끼와 달리 지구상에서 가장 커다란 독보적인 설치류입니다. -> O<br>2. 김택규는 북삼'읍'에 살고 있고, 동명의 북삼'동'은 동해시에 있습니다. -> X<br>3. 뛰어난 위기 탈출 능력과 영특함을 지닌 기계공 유형은 ISTP가 맞습니다. -> O`,
             capybara: `<span class="text-amber-500">
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_.._&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_,_<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.'&nbsp;&nbsp;&nbsp;&nbsp;\`'-._|&nbsp;&nbsp;|<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.'&nbsp;&nbsp;&nbsp;&nbsp;\`'-._|&nbsp;&nbsp;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;@&nbsp;&nbsp;&nbsp;@&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;|<br>
 &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;/<br>
 &nbsp;&nbsp;&nbsp;&nbsp;\\__&nbsp;\\_&nbsp;&nbsp;_.-'<br>
